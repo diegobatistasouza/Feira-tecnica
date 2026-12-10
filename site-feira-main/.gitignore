@@ -1,0 +1,46 @@
+# ============================================================
+# Dependências — o que o `npm install` baixa nunca entra no repo.
+# Cobre node_modules/ da raiz e vendor/node_modules/ de uma vez.
+# O que precisa ser versionado de verdade já está copiado em
+# designs/vendor/ e lab/vendor/ (o build.cjs avisa se faltar).
+# ============================================================
+node_modules/
+
+# ============================================================
+# Artefatos de build e QA — regeneráveis, não versionar.
+#   designs/renders/           -> node tools/shots.cjs
+#   designs/_pipeline_state.json -> estado do pipeline
+# Os HTML 05-swiss-lab.html e 06-simples.html SÃO gerados por
+# tools/build.cjs, mas ficam versionados de propósito: dá pra abrir
+# e publicar sem rodar build. A fonte de verdade é lab/.
+# ============================================================
+designs/renders/
+designs/_pipeline_state.json
+
+# ============================================================
+# Sistema operacional
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Editores e IDEs
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Logs e temporários
+# ============================================================
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tmp

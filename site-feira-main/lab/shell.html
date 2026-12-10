@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWISS LAB — Montador de PC Interativo · Edição Feira</title>
+<!-- DESIGN: SWISS LAB / Editorial Técnico | Design suíço/editorial: papel de IMPRESSÃO (fio de
+     cabelo, canto reto, tipografia como imagem), grade de 12 colunas visível nas bordas, numerais
+     tabulares gigantes como protagonistas, um único acento laranja cirúrgico, zero cartões / zero
+     sombras / zero gradientes na UI. O gabinete é a única exceção: é uma ILUSTRAÇÃO TÉCNICA EM
+     CORTE, com sombreado e volume, porque a pergunta "onde encaixa esta peça?" só se responde
+     olhando para uma máquina de verdade. -->
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="stage" data-tela="atracao">
+
+  <!-- grade de 12 colunas + numeração + marcas de corte -->
+  <div id="guides"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="colnums"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b><b>06</b><b>07</b><b>08</b><b>09</b><b>10</b><b>11</b><b>12</b></div>
+  <span class="mk tl"></span><span class="mk tr"></span><span class="mk bl"></span><span class="mk br"></span>
+
+  <!-- ========== MASTHEAD ========== -->
+  <header id="masthead" class="z">
+    <div class="mh-top">
+      <div class="brand">
+        <div class="nm">SWISS LAB</div>
+        <div class="sb">montador de PC · edição feira</div>
+      </div>
+      <div class="cta">
+        <h1 id="cta-titulo">Monte um computador com as mãos</h1>
+        <div class="r"></div>
+        <div class="hint" id="cta-dica">levante a mão para começar · ou use o mouse, o toque e o teclado</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-stat">
+          <span class="clock" id="relogio">--:--</span>
+          <span class="cam" id="cam-estado">
+            <svg class="svgdot" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2"><rect x="2" y="6" width="20" height="14"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg>
+            <span id="cam-txt">CÂMERA DESLIGADA</span>
+          </span>
+        </div>
+        <div class="priv">Nada é enviado para fora deste computador — nem vídeo, nem dado.</div>
+        <div class="tools">
+          <button class="btn" id="bt-tema" type="button" aria-pressed="false" title="Mudar para o modo escuro">escuro</button>
+          <button class="btn" id="bt-som" type="button" aria-pressed="true" title="Som ligado — clique para silenciar">som</button>
+          <button class="btn" id="bt-camera" type="button" aria-pressed="false" title="Ligar o rastreio de mãos pela câmera">câmera</button>
+          <button class="btn" id="bt-daltonico" type="button" aria-pressed="false" title="Trocar verde e vermelho por azul e laranja">daltonismo</button>
+          <button class="btn" id="bt-ajuda" type="button">ajuda</button>
+        </div>
+      </div>
+    </div>
+    <!-- Só na bancada: é o único lugar onde os gestos são acionáveis agora.
+         Fora dela a mesma frase era repetida em três lugares (aqui, na tela de
+         atração e na ajuda) sem que houvesse o que fazer com ela. -->
+    <div class="mh-bot">
+      <div class="legend"><b>COMO USAR A MÃO:</b> apontar move · pinça pega · soltar encaixa · <span class="a">dois dedos giram o gabinete</span> · <span class="a">punho 1s desfaz</span> · <span class="a">duas mãos = zoom</span></div>
+      <div class="legend dir"><b>SEM CÂMERA:</b> clique na peça, clique no preço, clique no gabinete · <span class="a">G gira · I inclina · roda do mouse dá zoom</span> · <span class="a">Esc abre a ajuda</span></div>
+    </div>
+  </header>
+
+  <!-- ========== TELAS ========== -->
+  <main id="telas" class="z">
+
+    <!-- ########## 1. ATRAÇÃO ########## -->
+    <section class="tela" data-tela="atracao">
+      <div class="atr-grid">
+        <div class="atr-esq">
+          <div class="folio">pág. 01 — modo atração</div>
+          <h2 class="atr-h">Monte<br>seu PC</h2>
+          <p class="atr-sub">nove peças, três minutos, uma nota no fim.<br>Sem tocar em nada: só a mão no ar.</p>
+          <div class="atr-acao" id="atr-acao">
+            <span class="atr-pulso"></span>
+            <span class="atr-t">levantar a mão para começar</span>
+            <span class="atr-alt">ou clique aqui, aperte <b>Enter</b>, ou toque na tela</span>
+          </div>
+        </div>
+        <div class="atr-dir">
+          <div class="viz">
+            <div class="case3d" id="case-atr"></div>
+          </div>
+          <div class="atr-fila">
+            <div class="fl"><span class="lb">PARTIDAS HOJE</span><span class="vl" id="fila-hoje">000</span></div>
+            <div class="fl"><span class="lb">MELHOR NOTA</span><span class="vl" id="fila-melhor">---</span></div>
+          </div>
+          <div class="atr-indice" id="orbita"></div>
+          <div class="atr-rank" id="atr-rank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ########## 2. CALIBRAÇÃO ########## -->
+    <section class="tela" data-tela="calibracao">
+      <div class="cal-grid">
+        <div class="cal-video">
+          <div class="folio">pág. 02 — calibração</div>
+          <video id="video" playsinline muted></video>
+          <svg id="mao-osso" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="cal-mira"><span></span></div>
+          <div class="cal-selo" id="cal-selo">CÂMERA DESLIGADA</div>
+        </div>
+        <div class="cal-txt">
+          <h2 class="cal-h">Calibração<br>rápida</h2>
+          <p class="cal-sub" id="cal-instrucao">Levante a mão aberta na frente da câmera, a uns 60 cm.</p>
+          <div class="cal-passos" id="cal-passos">
+            <div class="cp" data-p="1"><b>01</b><span>mostre a mão aberta</span></div>
+            <div class="cp" data-p="2"><b>02</b><span>aproxime polegar e indicador</span></div>
+            <div class="cp" data-p="3"><b>03</b><span>solte — o anel enche sozinho</span></div>
+          </div>
+          <div class="cal-barra"><i id="cal-fill"></i></div>
+          <div class="cal-tempo"><span id="cal-seg">10</span> s</div>
+          <div class="cal-botoes">
+            <button class="btn grande" id="bt-sem-camera" type="button">jogar sem câmera</button>
+            <button class="btn grande" id="bt-tentar-camera" type="button">tentar a câmera</button>
+          </div>
+          <p class="cal-aviso">O vídeo nunca sai deste computador. Nada é gravado nem enviado para lugar nenhum.</p>
+          <p class="cal-dica" id="cal-dica" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ########## 3. MODOS ########## -->
+    <section class="tela" data-tela="modos">
+      <div class="mod-grid">
+        <div class="mod-esq">
+          <div class="folio">pág. 03 — escolha o modo</div>
+          <h2 class="mod-h">Como você<br>quer jogar?</h2>
+          <div class="mod-lista" id="mod-lista"></div>
+        </div>
+        <div class="mod-dir">
+          <div class="mod-num" id="mod-num">01</div>
+          <h3 class="mod-nome" id="mod-nome">Montagem guiada</h3>
+          <p class="mod-resumo" id="mod-resumo"></p>
+          <p class="mod-regra" id="mod-regra"></p>
+          <div class="mod-extra" id="mod-extra"></div>
+          <div class="mod-botoes">
+            <button class="btn grande" id="bt-comecar" type="button">começar agora</button>
+            <button class="btn grande" id="bt-voltar-atr" type="button">voltar</button>
+          </div>
+          <div class="mod-prof">
+            <button class="btn" id="bt-professor" type="button">modo professor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ########## 4. MONTAGEM ########## -->
+    <section class="tela" data-tela="montagem">
+      <!-- índice de peças: é a ÚNICA lista de peças da tela. Antes a mesma
+           lista de nove aparecia duas vezes — aqui e na bandeja do rodapé —
+           e a bandeja ainda custava 104 px de altura, que agora são do
+           gabinete. O botão de ligar mora no pé desta coluna. -->
+      <section id="idx">
+        <div class="idx-head"><span class="k">Índice de peças</span><span class="t" id="idx-dica">aponte e faça a pinça</span></div>
+        <div id="idx-rows"></div>
+        <div id="idx-pe"></div>
+      </section>
+
+      <!-- vitrine -->
+      <section id="case">
+        <div class="case-head">
+          <div class="stepnum" id="passo-num">01<small> / 09</small></div>
+          <div>
+            <div class="tt" id="passo-titulo">Gabinete</div>
+            <div class="ds" id="passo-desc">escolha o gabinete para abrir a bancada.</div>
+          </div>
+        </div>
+
+        <div class="scene">
+          <span class="folio" id="cena-folio">pág. 04</span>
+          <div class="scene-grid">
+            <div class="viz">
+              <div class="case3d" id="case3d"></div>
+              <!-- a peça na mão: sai daqui e segue o cursor. Existia só como
+                   uma etiqueta de texto, e por isso não dava para saber o que
+                   estava na mão nem para onde ia. -->
+              <div class="mao" id="mao"><span class="m-peca"></span><span class="m-nome"></span></div>
+            </div>
+            <div class="fitbars" id="fitbars"></div>
+          </div>
+        </div>
+        <div class="figcap" id="figcap"><b>FIG. — gabinete em corte.</b> Encaixe no contorno laranja.</div>
+
+        <div class="ficha">
+          <div class="col">
+            <h3 id="ficha-titulo">Ficha — Gabinete</h3>
+            <p id="ficha-funcao"><span class="lbl">FUNÇÃO:</span> —</p>
+            <p class="cur" id="ficha-cur">—</p>
+          </div>
+          <div class="col">
+            <div class="prices" id="prices"></div>
+            <div class="closeout" id="closeout"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- planilha ao vivo -->
+      <section id="perf">
+        <div class="perf-head"><span class="k">Desempenho</span><span class="t">ESTIMATIVA EDUCATIVA</span></div>
+        <div class="fpsblock">
+          <div class="fps"><span class="v" id="fps-leve">--</span><span class="lb">FPS LEVE</span>
+            <svg class="spk" viewBox="0 0 150 20" preserveAspectRatio="none"><polyline id="spk-leve" points="0,18 150,18" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="fps"><span class="v" id="fps-medio">--</span><span class="lb">FPS MÉDIO</span>
+            <svg class="spk" viewBox="0 0 150 20" preserveAspectRatio="none"><polyline id="spk-medio" points="0,18 150,18" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="fps"><span class="v" id="fps-pesado">--</span><span class="lb">FPS PESADO</span>
+            <svg class="spk" viewBox="0 0 150 20" preserveAspectRatio="none"><polyline id="spk-pesado" points="0,18 150,18" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+        </div>
+        <div class="rows">
+          <div class="row" id="row-export"><span class="lab">Exportar vídeo 1 min</span>
+            <span class="rt"><span class="val" id="v-export">--</span><span class="un" id="u-export">SEGUNDOS</span></span></div>
+          <div class="row" id="row-multi"><span class="lab">Multitarefa<br><span class="best" id="best-multi"></span></span>
+            <span class="rt"><span class="val" id="v-multi">--</span><span class="un">ABAS + PROGRAMAS</span></span></div>
+          <div class="row" id="row-watts"><span class="lab">Consumo × fonte</span>
+            <span class="rt"><span class="val" id="v-watts">--</span><span class="un" id="u-watts">W</span></span></div>
+          <div class="row" id="row-temp"><span class="lab">Temperatura</span>
+            <span class="rt"><span class="val" id="v-temp">--</span><span class="un" id="u-temp">°C</span></span></div>
+          <div class="row" id="row-preco"><span class="lab">Preço total</span>
+            <span class="rt"><span class="val" id="v-preco">0</span><span class="un" id="u-preco">REAIS MONTADO</span></span></div>
+        </div>
+        <div class="ratio">
+          <span class="lab">Custo-benefício</span>
+          <span class="r"><span class="val" id="v-cb">--</span> <span class="un">/ PONTO · MENOR É MELHOR</span></span>
+        </div>
+        <div class="alerts" id="alerts"></div>
+      </section>
+    </section>
+
+    <!-- ########## 5. BOOT ########## -->
+    <section class="tela" data-tela="boot">
+      <div class="boot-grid">
+        <div class="boot-log">
+          <div class="folio">pág. 05 — teste</div>
+          <h2 class="boot-h" id="boot-titulo">Ligando…</h2>
+          <div class="log" id="log"></div>
+        </div>
+        <div class="boot-dir">
+          <div class="viz">
+            <div class="case3d" id="case-boot"></div>
+          </div>
+          <div class="bench" id="bench"></div>
+          <div class="boot-nota" id="boot-nota"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ########## 6. RESULTADO ########## -->
+    <section class="tela" data-tela="resultado">
+      <div class="res-grid">
+        <div class="res-esq">
+          <div class="folio">pág. 06 — resultado</div>
+          <div class="res-nota">
+            <span class="nota-letra" id="nota-letra">--</span>
+            <span class="nota-num"><span id="nota-num">0</span><small> / 1000</small></span>
+          </div>
+          <div class="res-selos" id="selos"></div>
+          <div class="res-acoes">
+            <button class="btn grande" id="bt-denovo" type="button">jogar de novo</button>
+            <button class="btn grande" id="bt-ver-rank" type="button">ver ranking</button>
+            <button class="btn grande" id="bt-trocar-modo" type="button">trocar de modo</button>
+            <button class="btn grande" id="bt-compras" type="button">peças e onde comprar</button>
+          </div>
+        </div>
+        <div class="res-meio">
+          <div class="cert" id="cert">
+            <div class="cert-top">CERTIFICADO DE MONTAGEM · SWISS LAB</div>
+            <div class="cert-nome" id="cert-nome">________________</div>
+            <div class="cert-linha"><span>MODO</span><b id="cert-modo">—</b></div>
+            <div class="cert-linha"><span>PC MONTADO</span><b id="cert-pc">—</b></div>
+            <div class="cert-linha"><span>NOTA</span><b id="cert-nota">—</b></div>
+            <div class="cert-linha"><span>SELOS</span><b id="cert-selos">—</b></div>
+            <div class="cert-pe">estimativa educativa · não é benchmark real</div>
+          </div>
+          <div class="cert-nome-campo">
+            <label for="in-nome">SEU NOME NO CERTIFICADO:</label>
+            <input id="in-nome" type="text" maxlength="22" autocomplete="off" spellcheck="false" placeholder="digite aqui">
+          </div>
+        </div>
+        <div class="res-dir">
+          <div class="qr-bloco">
+            <canvas class="qr" id="qr" width="240" height="240" role="img" aria-label="QR Code do resultado"></canvas>
+            <div class="qr-txt">
+              <div class="k" id="qr-k">Leve seu PC no celular</div>
+              <div class="s" id="qr-s">aponte a câmera do celular</div>
+            </div>
+          </div>
+          <div class="res-rank">
+            <div class="rk-k">RANKING DA FEIRA</div>
+            <div id="rank-lista"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ########## 7. PEÇAS E ONDE COMPRAR ########## -->
+    <section class="tela" data-tela="compras">
+      <div class="com-grid">
+        <div class="com-esq">
+          <div class="folio">pág. 07 — peças e onde comprar</div>
+          <h2 class="com-h">As peças<br>do seu PC</h2>
+          <p class="com-sub">O que entrou no gabinete e quanto cada peça custou. Os preços são a estimativa do catálogo, não uma cotação do dia.</p>
+          <div class="com-total">
+            <span class="k">TOTAL MONTADO</span>
+            <span class="v" id="com-total">—</span>
+          </div>
+          <div class="com-acoes">
+            <button class="btn grande" id="bt-compras-voltar" type="button">voltar ao resultado</button>
+            <button class="btn grande" id="bt-compras-denovo" type="button">jogar de novo</button>
+          </div>
+        </div>
+        <div class="com-meio">
+          <div class="com-cab"><span>PEÇA</span><span>ESCOLHA</span><span>PREÇO</span></div>
+          <div class="com-lista" id="com-lista"></div>
+        </div>
+        <div class="com-dir">
+          <div class="com-lojas-k">ONDE COMPRAR</div>
+          <div id="com-lojas"></div>
+          <p class="com-nota">Nenhum link: este aplicativo funciona sem internet, e a câmera não envia nada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ########## 8. PROFESSOR ########## -->
+    <section class="tela" data-tela="professor">
+      <div class="prof-grid">
+        <div class="prof-esq">
+          <div class="folio">pág. 08 — modo professor</div>
+          <h2 class="prof-h">Painel do<br>professor</h2>
+          <div class="prof-botoes">
+            <button class="btn grande" id="bt-reset-rank" type="button">zerar ranking</button>
+            <button class="btn grande" id="bt-reset-tudo" type="button">zerar estatísticas</button>
+            <button class="btn grande" id="bt-voltar-mod" type="button">voltar aos modos</button>
+          </div>
+          <p class="prof-aviso">O modo quiosque reinicia sozinho depois de 90 segundos sem ninguém na frente da tela.</p>
+        </div>
+        <div class="prof-dir">
+          <div class="stat-bloco">
+            <div class="st-k">PARTIDAS JOGADAS</div><div class="st-v" id="st-partidas">0</div>
+          </div>
+          <div class="stat-bloco">
+            <div class="st-k">PEÇAS MAIS ESCOLHIDAS</div><div id="st-pecas"></div>
+          </div>
+          <div class="stat-bloco">
+            <div class="st-k">ERROS MAIS COMUNS</div><div id="st-erros"></div>
+          </div>
+          <div class="stat-bloco">
+            <div class="st-k">MODOS MAIS JOGADOS</div><div id="st-modos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== STATUS ========== -->
+  <!-- Duas informações, as duas vivas: o modo em vigor e o relógio. O aviso
+       "estimativa educativa" saiu daqui — ele já assina o painel de desempenho,
+       que é onde os números aparecem, e o certificado o repete no fim. -->
+  <section id="status" class="z">
+    <div class="m" id="st-esq">MODO: <b>montagem guiada</b></div>
+    <div class="r" id="st-dir">TEMPO <span class="t">--:--</span></div>
+  </section>
+
+  <!-- ========== AJUDA ========== -->
+  <div id="ajuda" class="ajuda" hidden>
+    <div class="ajuda-caixa">
+      <div class="ajuda-k">COMO JOGAR — SEM CÂMERA TAMBÉM FUNCIONA</div>
+      <div class="ajuda-cols">
+        <div>
+          <b>MÃO (câmera)</b>
+          <p>apontar move o cursor · pinça pega · soltar a pinça encaixa · <b>dois dedos de pé (indicador e médio) giram o gabinete</b>: para os lados ele vira, para cima e para baixo ele inclina — o cursor congela enquanto isso · duas mãos afastando dá zoom · punho 1 s desfaz · polegar para cima confirma</p>
+        </div>
+        <div>
+          <b>MOUSE E TOQUE</b>
+          <p>mover aponta · clicar e segurar pega · soltar encaixa · roda do mouse dá zoom · <b>arrastar com dois dedos gira o gabinete</b> (um toque de dois dedos parado abre esta ajuda) · clique parado sobre um alvo por 0,8 s também pega</p>
+        </div>
+        <div>
+          <b>TECLADO</b>
+          <p>setas movem · Enter pega e solta · Z desfaz · G gira (Shift+G ao contrário) · I inclina (Shift+I ao contrário) · + e − dão zoom · Esc volta ao menu</p>
+        </div>
+      </div>
+      <div class="ajuda-k2">A PRIVACIDADE</div>
+      <p class="ajuda-p">O rastreio da mão acontece inteiramente neste computador, dentro do navegador. Nenhum vídeo é gravado, enviado ou guardado — nem existe internet envolvida: o site roda 100% offline.</p>
+      <button class="btn grande" id="bt-fechar-ajuda" type="button">entendi</button>
+    </div>
+  </div>
+
+  <!-- ========== CURSOR ========== -->
+  <svg class="trilha" id="trilha" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="cursor" aria-hidden="true">
+    <div class="fill"></div>
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <span class="dot"></span>
+    <svg width="96" height="96" viewBox="0 0 96 96">
+      <circle class="ring-t" cx="48" cy="48" r="40"></circle>
+      <circle class="ring-p" id="ring-p" cx="48" cy="48" r="40"></circle>
+    </svg>
+    <span class="c-fonte" id="c-fonte">MOUSE</span>
+  </div>
+
+</div>
+
+<script src="vendor/qrcode/qrcode.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/som.js"></script>
+<script src="js/entrada.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# O próprio .gitattributes fica em LF — sem isso o Windows converte
+# pra CRLF na cópia de trabalho e o arquivo aparece modificado à toa.
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+*.cjs          text eol=lf
+*.js           text eol=lf
+*.html         text eol=lf
+*.css          text eol=lf
+*.json         text eol=lf
+
+# ============================================================
+# Binários: marca explicitamente para o git nunca tentar
+# normalizar quebra de linha nem gerar diff de conteúdo.
+# Crítico em designs/vendor e lab/vendor — são ~40M de WASM e
+# modelo do MediaPipe, que precisam chegar ao navegador byte a byte.
+# ============================================================
+*.wasm  binary
+*.task  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+
+# Mapas de fonte dos bundles vendorizados: ocupam espaço em diff
+# e nunca são lidos à mão.
+*.map   binary
